@@ -1,0 +1,247 @@
+:root {
+    --purple: #7b1fa2;
+    --neon-pink: #ff4081;
+    --gradient-main: linear-gradient(160deg, #4a148c 0%, #ff4081 100%);
+    --text-main: #2d005d;
+    --bg-light: #fdfbff;
+}
+
+body { font-family: 'Poppins', sans-serif; background: #121212; margin: 0; display: flex; justify-content: center; color: var(--text-main); user-select: none; }
+.app-container { width: 100%; max-width: 480px; background: var(--bg-light); min-height: 100vh; position: relative; overflow-x: hidden; }
+
+/* Dashboard */
+.main-header { background: var(--gradient-main); padding: 40px 20px 60px; text-align: center; color: white; border-radius: 0 0 40px 40px; box-shadow: 0 10px 20px rgba(0,0,0,0.15); }
+.main-header h1 { margin: 0; font-size: 1.8rem; letter-spacing: 2px; }
+.horizontal-stats { display: flex; gap: 10px; margin: -30px 15px 20px; }
+.stat-item { background: white; flex: 1; padding: 15px 5px; border-radius: 20px; text-align: center; box-shadow: 0 5px 15px rgba(0,0,0,0.1); border-bottom: 4px solid; }
+.stat-item small { color: #888; font-weight: 600; font-size: 0.7rem; }
+.inc { border-bottom-color: #4caf50; } .exp { border-bottom-color: #f44336; } .net { border-bottom-color: var(--neon-pink); }
+
+/* Menu */
+.management-menu { padding: 0 20px; display: flex; flex-direction: column; gap: 12px; }
+.menu-card { background: white; border: none; padding: 18px 20px; border-radius: 25px; display: flex; justify-content: space-between; align-items: center; border-left: 8px solid; cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
+.color1 { border-left-color: var(--purple); } .color2 { border-left-color: #4caf50; } .color3 { border-left-color: var(--neon-pink); } .color4 { border-left-color: #ff9800; }
+
+/* Páginas */
+.page { display: none; }
+.page.active { display: block; animation: fadeIn 0.3s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+/* Formularios */
+.card { background: white; padding: 15px; border-radius: 18px; margin-bottom: 10px; border: 1px solid #eee; }
+.section-label { background: var(--gradient-main) !important; color: white !important; font-size: 0.75rem; font-weight: 600; padding: 8px 15px !important; border-radius: 12px; }
+.design-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.d-item { background: #f9f9f9; padding: 12px; border-radius: 12px; display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem; }
+.d-item input { width: 40px; text-align: center; border: 1.5px solid var(--purple); border-radius: 8px; color: var(--purple); font-weight: bold; }
+
+/* UI */
+.view-header { display: flex; align-items: center; padding: 20px; gap: 15px; }
+.btn-back-round { background: var(--neon-pink); color: white; border: none; width: 38px; height: 38px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+.btn-primary-action { background: var(--gradient-main); color: white; border: none; width: 100%; padding: 18px; border-radius: 22px; font-weight: 600; box-shadow: 0 8px 15px rgba(255, 64, 129, 0.3); }
+
+/* =========================================
+   DISEÑO TICKET PRO (ARREGLADO)
+   ========================================= */
+.invoice-outer-container {
+    padding: 0 25px; /* Esto asegura que el ticket no toque los bordes del celular */
+    margin-top: 10px;
+}
+
+.invoice-card {
+    background: white;
+    padding: 35px 25px; /* Mucho espacio interno para que se vea elegante */
+    border-radius: 25px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    position: relative;
+    border: 1px solid #f0f0f0;
+}
+
+.invoice-header {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.logo-circle {
+    background: var(--gradient-main);
+    color: white;
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 10px;
+    font-size: 1.8rem;
+    box-shadow: 0 4px 10px rgba(123, 31, 162, 0.2);
+}
+
+.invoice-header h3 {
+    margin: 0;
+    letter-spacing: 4px;
+    color: var(--purple);
+    font-weight: 600;
+}
+
+#inv-date {
+    margin: 5px 0 0;
+    font-size: 0.75rem;
+    color: #aaa;
+    text-transform: uppercase;
+}
+
+.invoice-body {
+    margin-top: 20px;
+}
+
+.invoice-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    font-size: 0.9rem;
+}
+
+.invoice-row.item span:first-child {
+    color: #666;
+}
+
+.invoice-row.item span:last-child {
+    font-weight: 600;
+    color: var(--text-main);
+}
+
+.dashed-line {
+    border: none;
+    border-top: 2px dashed #eee;
+    margin: 20px 0;
+}
+
+.total-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 15px;
+}
+
+.total-section span {
+    font-size: 0.75rem;
+    color: #999;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+#inv-total {
+    margin: 5px 0 0;
+    font-size: 2.4rem;
+    color: var(--purple);
+    font-weight: 600;
+}
+
+.invoice-footer {
+    text-align: center;
+    margin-top: 30px;
+    font-size: 0.8rem;
+    color: #bbb;
+    font-style: italic;
+}
+
+
+
+/* Tabs & Notif */
+.db-tabs { display: flex; gap: 10px; padding: 10px 20px; }
+.tab-btn { flex: 1; padding: 12px; border: none; border-radius: 15px; background: #eee; color: #888; font-weight: 600; }
+.tab-btn.active { background: var(--purple); color: white; }
+.tab-content { display: none; padding: 0 20px; }
+.tab-content.active { display: block; }
+.notification { position: fixed; bottom: -80px; left: 50%; transform: translateX(-50%); background: #2d005d; color: white; padding: 12px 30px; border-radius: 30px; transition: 0.4s; z-index: 9999; }
+.notification.show { bottom: 30px; }
+input, select { width: 100%; border: none; outline: none; background: transparent; font-family: 'Poppins'; font-size: 1rem; color: var(--text-main); }
+.emoji-bar { display: flex; gap: 15px; margin-bottom: 10px; font-size: 1.2rem; cursor: pointer; }
+
+:root {
+    --purple: #7b1fa2;
+    --neon-pink: #ff4081;
+    --gradient-main: linear-gradient(160deg, #4a148c 0%, #ff4081 100%);
+    --text-main: #2d005d;
+    --bg-light: #fdfbff;
+}
+
+/* Base */
+body { font-family: 'Poppins', sans-serif; background: #121212; margin: 0; display: flex; justify-content: center; color: var(--text-main); user-select: none; }
+.app-container { width: 100%; max-width: 480px; background: var(--bg-light); min-height: 100vh; position: relative; overflow-x: hidden; }
+
+/* Header */
+.main-header { background: var(--gradient-main); padding: 40px 20px 60px; text-align: center; color: white; border-radius: 0 0 40px 40px; box-shadow: 0 10px 20px rgba(0,0,0,0.15); }
+.main-header h1 { margin: 0; font-size: 1.8rem; letter-spacing: 2px; }
+
+/* Stats */
+.horizontal-stats { display: flex; gap: 10px; margin: -30px 15px 20px; }
+.stat-item { background: white; flex: 1; padding: 15px 5px; border-radius: 20px; text-align: center; box-shadow: 0 5px 15px rgba(0,0,0,0.1); border-bottom: 4px solid; }
+.stat-item h2 { margin: 5px 0 0; font-size: 0.95rem; }
+
+/* Menú de Gestión - AQUÍ ESTÁ EL ARREGLO */
+.management-menu { padding: 0 20px; display: flex; flex-direction: column; gap: 15px; }
+
+.menu-card { 
+    background: white; 
+    border: none; 
+    padding: 20px; 
+    border-radius: 25px; 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    border-left: 10px solid; 
+    cursor: pointer; 
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05); 
+    transition: all 0.3s ease;
+    animation: pulse-glow 3s infinite; /* Efecto de pulso suave */
+}
+
+/* Estructura del texto corregida */
+.menu-info { 
+    display: flex; 
+    flex-direction: column; 
+    text-align: left; 
+    gap: 4px; /* Espacio entre título y subtítulo */
+}
+
+.menu-info strong { 
+    display: block; 
+    font-size: 1.1rem; 
+    color: var(--text-main); 
+    line-height: 1.2;
+}
+
+.menu-info small { 
+    display: block; 
+    font-size: 0.85rem; 
+    color: #888; 
+}
+
+.menu-icon { font-size: 1.8rem; }
+
+/* Colores de los bordes */
+.color1 { border-left-color: var(--purple); } 
+.color2 { border-left-color: #4caf50; } 
+.color3 { border-left-color: var(--neon-pink); } 
+.color4 { border-left-color: #ff9800; }
+
+/* EFECTO DE PULSO */
+@keyframes pulse-glow {
+    0% { box-shadow: 0 4px 12px rgba(0,0,0,0.05); transform: scale(1); }
+    50% { box-shadow: 0 8px 20px rgba(123, 31, 162, 0.15); transform: scale(1.01); }
+    100% { box-shadow: 0 4px 12px rgba(0,0,0,0.05); transform: scale(1); }
+}
+
+/* El resto de estilos (Invoice, etc) se mantienen igual que los anteriores... */
+.invoice-outer-container { padding: 0 25px; margin-top: 10px; }
+.invoice-card { background: white; padding: 35px 25px; border-radius: 25px; box-shadow: 0 10px 30px rgba(0,0,0,0.08); border: 1px solid #f0f0f0; }
+.dashed-line { border: none; border-top: 2px dashed #eee; margin: 20px 0; }
+.total-section { text-align: center; }
+#inv-total { font-size: 2.5rem; color: var(--purple); margin: 5px 0; }
+
+.page { display: none; }
+.page.active { display: block; animation: fadeIn 0.3s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+.notification { position: fixed; bottom: -80px; left: 50%; transform: translateX(-50%); background: #2d005d; color: white; padding: 12px 30px; border-radius: 30px; transition: 0.4s; z-index: 9999; }
+.notification.show { bottom: 30px; }

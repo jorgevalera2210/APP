@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RAIZA Business Pro</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div id="notification" class="notification">¡Acción realizada! ✨</div>
+
+    <div class="app-container">
+        <main id="view-dashboard" class="page active">
+            <header class="main-header">
+                <h1>✨ RAIZA ✨</h1>
+                <div class="date-badge" id="display-date"></div>
+            </header>
+
+            <div class="horizontal-stats">
+                <div class="stat-item inc"><small>Ingresos</small><h2 id="today-in">$0.00</h2></div>
+                <div class="stat-item exp"><small>Gastos</small><h2 id="today-out">$0.00</h2></div>
+                <div class="stat-item net"><small>Ganancia</small><h2 id="today-net">$0.00</h2></div>
+            </div>
+
+            <div class="management-menu">
+                <button class="menu-card color1" onclick="switchPage('view-calc')">
+                    <div class="menu-info"><strong>Nueva Cotización</strong><small><span id="count-cotiz">0</span> pendientes</small></div>
+                    <span class="menu-icon">📝</span>
+                </button>
+                <button class="menu-card color2" onclick="switchPage('view-citas-list')">
+                    <div class="menu-info"><strong>Citas Confirmadas</strong><small><span id="count-citas">0</span> agendadas</small></div>
+                    <span class="menu-icon">✅</span>
+                </button>
+                <button class="menu-card color3" onclick="switchPage('view-expense')">
+                    <div class="menu-info"><strong>Registrar Gasto</strong><small>Materiales y notas</small></div>
+                    <span class="menu-icon">💸</span>
+                </button>
+                <button class="menu-card color4" onclick="openMonthly()">
+                    <div class="menu-info"><strong>Base de Datos</strong><small>Historial y Gráficas</small></div>
+                    <span class="menu-icon">📊</span>
+                </button>
+            </div>
+            
+            <section class="records-section">
+                <h3 style="padding-left:25px; color: var(--text-main); margin-top:30px;">Cotizaciones por Confirmar</h3>
+                <div id="history-log" class="log-container"></div>
+            </section>
+        </main>
+
+        <main id="view-calc" class="page">
+            <header class="view-header">
+                <button class="btn-back-round" onclick="closeViews()">✕</button>
+                <h2>Nueva Cotización</h2>
+            </header>
+            <div style="padding: 0 20px;">
+                <div class="card section-label">👤 Clienta</div>
+                <div class="emoji-bar">
+                    <span onclick="addEmoji('✨', 'client-name')">✨</span>
+                    <span onclick="addEmoji('💎', 'client-name')">💎</span>
+                    <span onclick="addEmoji('💅', 'client-name')">💅</span>
+                    <span onclick="addEmoji('💖', 'client-name')">💖</span>
+                </div>
+                <div class="card"><input type="text" id="client-name" placeholder="Nombre..."></div>
+                <div class="card section-label">💎 Técnica</div>
+                <div class="card">
+                    <select id="base">
+                        <option value="0">Elegir Técnica...</option>
+                        <option value="7">Semipermanente ($7)</option>
+                        <option value="10">Softgel ($10)</option>
+                        <option value="12">Dual System ($12)</option>
+                        <option value="15">Acrílico ($15)</option>
+                    </select>
+                </div>
+                <div class="card section-label">🎨 Diseños (Cantidad)</div>
+                <div class="design-grid">
+                    <div class="d-item"><span>Espejo ($0.2)</span><input type="number" id="v-espejo" value="0"></div>
+                    <div class="d-item"><span>Aurora ($0.2)</span><input type="number" id="v-aurora" value="0"></div>
+                    <div class="d-item"><span>Spider ($0.15)</span><input type="number" id="v-spider" value="0"></div>
+                    <div class="d-item"><span>French ($0.25)</span><input type="number" id="v-french" value="0"></div>
+                </div>
+                <button class="btn-primary-action" onclick="saveQuote()" style="margin: 20px 0;">GENERAR COTIZACIÓN</button>
+            </div>
+        </main>
+
+        <main id="view-schedule-picker" class="page">
+            <header class="view-header">
+                <button class="btn-back-round" onclick="closeViews()">✕</button>
+                <h2>Agendar Cita</h2>
+            </header>
+            <div style="padding: 20px;">
+                <div class="card section-label">📅 Fecha y Hora</div>
+                <div class="card"><input type="date" id="schedule-date"></div>
+                <div class="card"><input type="time" id="schedule-time"></div>
+                <input type="hidden" id="temp-quote-id">
+                <button class="btn-primary-action" onclick="confirmarAgendadoFinal()">CONFIRMAR CITA</button>
+            </div>
+        </main>
+
+        <main id="view-citas-list" class="page">
+            <header class="view-header">
+                <button class="btn-back-round" onclick="closeViews()">✕</button>
+                <h2>Próximas Citas</h2>
+            </header>
+            <div id="citas-log" class="log-container" style="padding: 20px;"></div>
+        </main>
+
+        <main id="view-expense" class="page">
+            <header class="view-header">
+                <button class="btn-back-round" onclick="closeViews()">✕</button>
+                <h2>Registrar Gasto</h2>
+            </header>
+            <div style="padding: 0 20px;">
+                <div class="card section-label">📅 Fecha</div>
+                <div class="card"><input type="date" id="exp-date-input"></div>
+                <div class="card section-label">💸 Detalle</div>
+                <div class="card"><input type="text" id="exp-desc" placeholder="¿Qué compraste?"></div>
+                <div class="card"><input type="number" id="exp-amount" placeholder="Monto $"></div>
+                <button class="btn-primary-action" onclick="saveExpense()">GUARDAR GASTO</button>
+            </div>
+        </main>
+
+        <main id="view-monthly" class="page">
+            <header class="view-header">
+                <button class="btn-back-round" onclick="closeViews()">✕</button>
+                <h2>Base de Datos</h2>
+            </header>
+            <div class="db-tabs">
+                <button class="tab-btn active" id="btn-stats" onclick="showTab('tab-stats')">Balance</button>
+                <button class="tab-btn" id="btn-history" onclick="showTab('tab-history')">Historial</button>
+            </div>
+            <div id="tab-stats" class="tab-content active">
+                <div id="stats-container"></div>
+            </div>
+            <div id="tab-history" class="tab-content">
+                <div class="card">
+                    <h3 style="color:var(--purple); margin:0 0 10px; font-size:1rem;">💎 Servicios Cobrados</h3>
+                    <div id="db-citas-list"></div>
+                </div>
+                <div class="card">
+                    <h3 style="color:var(--neon-pink); margin:0 0 10px; font-size:1rem;">💸 Gastos Realizados</h3>
+                    <div id="db-gastos-list"></div>
+                </div>
+                <button onclick="reiniciarTodo()" style="width:100%; background:#ffebee; color:red; border:none; padding:15px; border-radius:15px; font-weight:600; margin-top:10px;">BORRAR TODO EL HISTORIAL</button>
+            </div>
+        </main>
+
+        <main id="view-invoice" class="page">
+            <header class="view-header">
+                <button class="btn-back-round" onclick="closeViews()">✕</button>
+                <h2>Ticket Detalle</h2>
+            </header>
+            
+            <div class="invoice-outer-container">
+                <div class="invoice-card">
+                    <div class="invoice-header">
+                        <div class="logo-circle">✨</div>
+                        <h3>RAIZA</h3>
+                        <p id="inv-date"></p>
+                    </div>
+                    
+                    <div class="invoice-body">
+                        <div class="invoice-row">
+                            <span>CLIENTA:</span>
+                            <strong id="inv-client"></strong>
+                        </div>
+                        <hr class="dashed-line">
+                        <div id="inv-details-list">
+                            </div>
+                        <hr class="dashed-line">
+                        <div class="total-section">
+                            <span>TOTAL A PAGAR</span>
+                            <h2 id="inv-total"></h2>
+                        </div>
+                    </div>
+                    <div class="invoice-footer">
+                        ¡Gracias por elegir RAIZA! 💅✨
+                    </div>
+                </div>
+            </div>
+            
+            <div style="padding: 20px;">
+                <button class="btn-primary-action" onclick="closeViews()">VOLVER AL INICIO</button>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
